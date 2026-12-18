@@ -34,11 +34,11 @@ Please don't report security vulnerabilities in public issues or on the forums. 
 
 ## Experimental features
 
-New features start out experimental. An experimental feature sits behind an explicit opt-in, so nobody picks it up by accident. It can be added, changed, or removed at any time through normal code review, comes with no source compatibility guarantees, and isn't a commitment that it will ever ship.
+New features should start out experimental. An experimental feature sits behind an explicit opt-in trait, so nobody picks it up by accident. It can be added, changed, or removed at any time through normal code review, comes with no source compatibility guarantees, and isn't a commitment that it will ever ship.
 
 When you add one:
 
-- Keep it behind the opt-in. Stable API must not expose experimental types or depend on them.
+- Keep it behind the opt-in trait. Stable API must not expose experimental types or depend on them.
 - Say that it's experimental in its documentation.
 - Test it like anything else. Every configuration we ship has to build and pass tests in CI, with experimental features both enabled and disabled.
 - Plan for it to graduate or go away. Experimental is a staging area, not a destination. When a feature is ready to join the stable, supported API, it goes through the [Swift evolution process](https://github.com/swiftlang/swift-evolution/blob/main/process.md), as applied by the workgroup, starting with a pitch in [Evolution > Pitches](https://forums.swift.org/c/evolution/pitches/5). A feature with no clear path to that point should be removed.
