@@ -61,6 +61,7 @@ These types sit underneath most networking code, so how they perform matters to 
 The initial set of measurements that we care about are:
 
 - **Allocations**
+- **Retain and release counts**
 - **Instructions executed**
 - **Code size**, which matters most for Embedded Swift and other size-constrained environments
 
@@ -70,7 +71,7 @@ If your change touches code on a hot path, adds a type that will be used on one,
 
 Code size depends on inlining and specialization, so we measure representative test targets rather than individual functions. In some cases, this may rely on downstream adopters measuring in their targets, so expect some iteration. A change that turns out to cost more than it first appeared may be reverted.
 
-The repository doesn't have a benchmark suite yet. The first benchmarks will cover the currency types.
+Benchmarks live in their own package in [`Benchmarks/`](Benchmarks) and use [ordo-one/benchmark](https://github.com/ordo-one/benchmark). You can run them with `swift package --package-path Benchmarks benchmark`. CI runs them on Linux for every pull request and checks each measurement against the thresholds in `Benchmarks/Thresholds/`, which has a directory for each Swift version CI tests. The check fails when a measurement moves outside its threshold in either direction, so an improvement gets locked in by updating the threshold. When the check fails, the job's summary shows the thresholds that moved as a diff. If the change is intended, apply that diff to the threshold files in your pull request.
 
 ## Code style and CI
 
@@ -81,8 +82,8 @@ Before you push, build, test, format, and lint:
 ```sh
 swift build
 swift test
-swift format --in-place --recursive Sources Tests
-swift format lint --strict --recursive Sources Tests
+swift format --in-place --recursive Sources Tests Benchmarks
+swift format lint --strict --recursive Sources Tests Benchmarks
 ```
 
 Every pull request runs the build and tests on the supported platforms and Swift versions, plus the shared Swift project soundness checks, which cover formatting, license headers, documentation, and similar. Please fix what CI reports. For a first pull request, a maintainer may need to approve the CI run. To run the same workflows locally with [`act`](https://github.com/nektos/act), see [Running workflows locally](https://github.com/swiftlang/github-workflows?tab=readme-ov-file#running-workflows-locally).
